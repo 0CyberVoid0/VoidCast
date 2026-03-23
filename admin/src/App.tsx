@@ -1,4 +1,5 @@
-﻿import { createSignal, Show } from 'solid-js';
+import { createSignal, Show } from 'solid-js';
+import { ThemeProvider } from './lib/ThemeProvider';
 import { validateKey, storeAdminKey, getAdminKey } from './api';
 import AdminLayout from './components/AdminLayout';
 import LoginGate from './components/LoginGate';
@@ -23,8 +24,10 @@ export default function App() {
   }
 
   return (
+    <ThemeProvider>
     <Show when={authed()} fallback={<LoginGate onLogin={handleLogin} />}>
       <AdminLayout />
     </Show>
+    </ThemeProvider>
   );
 }

@@ -1,4 +1,5 @@
 import { Show } from 'solid-js';
+import ThemeSwitcher from './ThemeSwitcher';
 import { clearAdminKey } from '../api';
 
 const NAV = [
@@ -46,6 +47,10 @@ export default function Sidebar(props: { page: string; onNav: (p: string) => voi
       </div>
       <div class="px-2 pb-4">
         <div class="border-t border-violet/20 my-3" />
+        <div class="flex items-center gap-3 px-3 py-2">
+          <ThemeSwitcher />
+          <Show when={!props.collapsed}><span style="color: #e0d0ff; font-family: 'Share Tech Mono', monospace; font-size: 12px; opacity: 0.5;">THEME</span></Show>
+        </div>
         <a
           href="/"
           class="flex items-center gap-3 px-3 py-2 rounded text-xs opacity-50 hover:opacity-100 transition-opacity no-underline"

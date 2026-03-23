@@ -1,4 +1,4 @@
-﻿import { createSignal, createEffect, onMount, onCleanup, Show } from "solid-js";
+import { createSignal, createEffect, onMount, onCleanup, Show } from "solid-js";
 import StreamPlayer from "./StreamPlayer";
 import ChatPanel from "./ChatPanel";
 import ReactionOverlay, { reactionStore } from "./ReactionOverlay";
@@ -7,7 +7,7 @@ import PollWidget, { type PollData } from "./PollWidget";
 import RoomSelector from "./RoomSelector";
 import Schedule from "./Schedule";
 import AuthProfile from "./AuthProfile";
-import ThemeSwitcher from "./ThemeSwitcher";
+import VODArchive from "./VODArchive";
 import type { AuthUser } from "../App";
 
 interface Props {
@@ -54,6 +54,22 @@ export default function MainView(props: Props) {
   const [showSchedule, setShowSchedule] = createSignal(false);
   const [mobileChat, setMobileChat] = createSignal(true);
   const [mobileMenu, setMobileMenu] = createSignal(false);
+  const [showVODs, setShowVODs] = createSignal(false);
+
+  // When room changes, check if that room is live
+  createEffect(() => {
+    const room = currentRoom();
+    fetch(`${apiBase}/api/rooms`)
+      .then(r => r.json())
+      .then(data => {
+        const rooms = data.rooms || [];
+        const selected = rooms.find((r: any) => r.path === room);
+        if (selected) {
+          setMode(selected.live ? "video" : "offline");
+        }
+      })
+      .catch(() => {});
+  });
   let ws: WebSocket | null = null;
   let reconnectTimer: number | undefined;
 
@@ -204,8 +220,12 @@ export default function MainView(props: Props) {
             <span class="text-void-cyan">{listeners()}</span> watching
           </span>
 
-          {/* Theme switcher */}
-          <ThemeSwitcher />
+          <button
+            class="text-void-gray/60 hover:text-void-violet transition-colors text-[10px] tracking-wider hidden md:inline-block"
+            onClick={() => setShowVODs(!showVODs())}
+          >
+            {showVODs() ? "? BACK TO LIVE" : "? VOD ARCHIVE"}
+          </button>
 
           {/* Auth profile */}
           <AuthProfile
@@ -256,7 +276,9 @@ export default function MainView(props: Props) {
       {/* Main content */}
       <div class="flex flex-1 overflow-hidden relative">
         <div class="flex-1 p-2 md:p-4 flex items-center justify-center relative">
-          <StreamPlayer mode={mode()} room={currentRoom()} />
+          <Show when={showVODs()} fallback={<StreamPlayer mode={mode()} room={currentRoom()} />}>
+            <VODArchive onBack={() => setShowVODs(false)} />
+          </Show>
           {/* Reactions: bottom-left on mobile, default on desktop */}
           <div class="max-md:absolute max-md:bottom-2 max-md:left-2 max-md:scale-75 max-md:origin-bottom-left">
             <ReactionOverlay onReact={sendReaction} />

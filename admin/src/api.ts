@@ -1,4 +1,4 @@
-﻿let adminKey = '';
+let adminKey = '';
 
 export function setAdminKey(key: string) { adminKey = key; }
 export function getAdminKey() { return adminKey || sessionStorage.getItem('voidcast_admin_key') || ''; }
@@ -37,7 +37,7 @@ export async function getPollStatus() { return api('/api/admin/poll/status'); }
 
 // Alerts
 export async function sendAlert(message: string, type: string = 'custom') {
-  return api('/api/admin/alert', { method: 'POST', body: JSON.stringify({ message, type }) });
+  return api('/api/admin/alert', { method: 'POST', body: JSON.stringify({ text: message, level: type }) });
 }
 
 // Viewer History
@@ -45,7 +45,8 @@ export async function getViewerHistory() { return api('/api/admin/viewers/histor
 
 // Schedule
 export async function addScheduleEntry(title: string, time: string, room: string, description: string = '') {
-  return api('/api/admin/schedule/add', { method: 'POST', body: JSON.stringify({ title, time, room, description }) });
+  const startsAt = new Date(time).getTime();
+  return api('/api/admin/schedule/add', { method: 'POST', body: JSON.stringify({ title, startsAt, room, description }) });
 }
 export async function removeScheduleEntry(id: string) {
   return api('/api/admin/schedule/remove', { method: 'POST', body: JSON.stringify({ id }) });

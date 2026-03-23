@@ -1,14 +1,13 @@
-﻿import { createSignal, onMount, Show } from "solid-js";
+import { createSignal, onMount, Show } from "solid-js";
 import { ThemeProvider } from "./lib/ThemeProvider";
 import NicknameGate from "./components/NicknameGate";
 import MainView from "./components/MainView";
-import VODArchive from "./components/VODArchive";
 import OBSChat from "./components/OBSChat";
 import OBSAlerts from "./components/OBSAlerts";
 import OBSViewerCount from "./components/OBSViewerCount";
 import OBSNowPlaying from "./components/OBSNowPlaying";
 
-type Page = "gate" | "live" | "vods" | "obs-chat" | "obs-alerts" | "obs-viewers" | "obs-nowplaying";
+type Page = "gate" | "live" | "obs-chat" | "obs-alerts" | "obs-viewers" | "obs-nowplaying";
 
 const isDev = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 const apiBase = isDev ? "http://localhost:8080" : "";
@@ -131,18 +130,9 @@ export default function App() {
           onLogout={handleLogout}
         />
       </Show>
-      <Show when={page() === "vods"}>
-        <VODArchive onBack={() => setPage("live")} />
-      </Show>
 
-      <Show when={page() !== "gate" && !page().startsWith("obs-")}>
-        <button
-          class="fixed bottom-4 right-4 z-50 text-[10px] text-void-gray/40 hover:text-void-violet tracking-wider transition-colors px-3 py-1.5 border border-void-violet/10 hover:border-void-violet/30 rounded bg-void-black/60 backdrop-blur-sm"
-          onClick={() => setPage(page() === "vods" ? "live" : "vods")}
-        >
-          {page() === "vods" ? "\u25C8 BACK TO LIVE" : "\u25C8 VOD ARCHIVE"}
-        </button>
-      </Show>
+
+
     </div>
     </ThemeProvider>
   );
