@@ -1,0 +1,90 @@
+﻿###############################################
+# MediaMTX Configuration for VoidCast
+###############################################
+
+# Global settings
+logLevel: info
+logDestinations: [stdout]
+
+# API (used by backend for stream detection)
+api: yes
+apiAddress: :9997
+
+# Authentication â€” locked down for production
+# Only authenticated user can publish; anyone can read/playback
+authInternalUsers:
+  # Publish user (OBS ingest) â€” credentials from .env
+  - user: void
+    pass: RTMP_PUBLISH_PASS
+    ips: []
+    permissions:
+      - action: publish
+        path:
+  # Anonymous read access (viewers)
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: read
+        path:
+      - action: playback
+        path:
+  # API access (backend container only)
+  - user: any
+    pass:
+    ips: [172.16.0.0/12, 192.168.0.0/16, 10.0.0.0/8]
+    permissions:
+      - action: api
+      - action: metrics
+
+# RTMP server (OBS pushes here)
+rtmp: yes
+rtmpAddress: :1935
+
+# HLS server (fallback playback)
+hls: yes
+hlsAddress: :8888
+hlsAlwaysRemux: no
+hlsSegmentCount: 3
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+hlsSegmentMaxSize: 50M
+hlsAllowOrigin: '*'
+
+# WebRTC server (primary low-latency playback)
+webrtc: yes
+webrtcAddress: :8889
+webrtcAllowOrigin: '*'
+# Advertise host IP so ICE candidates are reachable from browser
+webrtcLocalUDPAddress: :8189
+webrtcIPsFromInterfaces: yes
+webrtcAdditionalHosts:
+  - 127.0.0.1
+webrtcICEServers2: []
+
+# RTSP (disabled, not needed)
+rtsp: yes
+rtspAddress: :8554
+
+# Recording configuration
+record: yes
+recordPath: /recordings/%path/%Y-%m-%d_%H-%M-%S
+recordFormat: fmp4
+recordSegmentDuration: 1h
+recordDeleteAfter: 168h
+
+# Path configuration
+paths:
+  live/stream:
+    source: publisher
+    record: yes
+  live/music:
+    source: publisher
+    record: yes
+  live/ctf:
+    source: publisher
+    record: yes
+  all_others:
+    source: publisher
+    record: no
+

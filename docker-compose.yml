@@ -1,0 +1,68 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    ports:
+      - "127.0.0.1:1935:1935"   # RTMP ingest (local OBS only)
+      - "127.0.0.1:8554:8554"   # RTSP (internal)
+      - "127.0.0.1:8889:8889"   # WebRTC WHEP (proxied via nginx)
+      - "127.0.0.1:8189:8189/udp" # WebRTC ICE/UDP
+      - "127.0.0.1:8888:8888"   # HLS (proxied via nginx)
+      - "127.0.0.1:9997:9997"   # MediaMTX API (internal)
+    volumes:
+      - ./mediamtx/mediamtx.yml:/mediamtx.yml:ro
+      - recordings:/recordings
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+
+  voidcast-api:
+    build: ./backend
+    ports:
+      - "127.0.0.1:8080:8080"   # API (proxied via nginx)
+    environment:
+      - MEDIAMTX_API=http://mediamtx:9997
+      - ADMIN_KEY=${ADMIN_KEY}
+      - JWT_SECRET=${JWT_SECRET}
+      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID}
+      - DISCORD_CLIENT_SECRET=${DISCORD_CLIENT_SECRET}
+      - DISCORD_REDIRECT_URI=${DISCORD_REDIRECT_URI:-https://live.voidsecurity.tech/api/auth/callback}
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL}
+    volumes:
+      - recordings:/recordings:ro
+    depends_on:
+      mediamtx:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/api/status"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./frontend/dist:/usr/share/nginx/html:ro
+      - ./admin/dist:/usr/share/nginx/admin:ro
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - recordings:/recordings:ro
+    depends_on:
+      - voidcast-api
+      - mediamtx
+    restart: unless-stopped
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: void-voidcast-tunnel
+    restart: unless-stopped
+    depends_on:
+      - nginx
+    command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./cloudflared/config.yml:/etc/cloudflared/config.yml:ro
+      - ./cloudflared/credentials.json:/etc/cloudflared/credentials.json:ro
+
+volumes:
+  recordings:

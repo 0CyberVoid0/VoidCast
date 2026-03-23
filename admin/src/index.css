@@ -1,0 +1,61 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-void-bg: #05000a;
+  --color-void-bg2: #0a0012;
+  --color-void-panel: rgba(15, 0, 30, 0.7);
+  --color-violet: #7b2dff;
+  --color-glow: #9945ff;
+  --color-magenta: #ff00aa;
+  --color-cyan: #00f0ff;
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-header: 'Orbitron', sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #05000a 0%, #0a0012 50%, #0d0018 100%);
+  color: #e0d0ff;
+  font-family: 'Share Tech Mono', monospace;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #05000a; }
+::-webkit-scrollbar-thumb { background: #7b2dff; border-radius: 3px; }
+
+.glass-panel {
+  background: rgba(15, 0, 30, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(123, 45, 255, 0.3);
+  border-radius: 8px;
+}
+
+.glass-panel:hover {
+  border-color: rgba(153, 69, 255, 0.5);
+  box-shadow: 0 0 20px rgba(123, 45, 255, 0.15);
+}
+
+.glow-text {
+  text-shadow: 0 0 10px rgba(123, 45, 255, 0.5), 0 0 20px rgba(123, 45, 255, 0.3);
+}
+
+.pulse-live {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 255, 100, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(0, 255, 100, 0.6); }
+}
+
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: count-up 0.3s ease-out;
+}

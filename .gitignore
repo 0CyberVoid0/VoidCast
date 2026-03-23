@@ -1,0 +1,30 @@
+﻿# Secrets
+.env
+.env.*
+cloudflared/credentials.json
+
+# Dependencies
+node_modules/
+frontend/node_modules/
+admin/node_modules/
+
+# Build output
+frontend/dist/
+admin/dist/
+backend/voidcast
+backend/voidcast.exe
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Docker data
+data/
+recordings/
+
+# Backup files
+*.bak
