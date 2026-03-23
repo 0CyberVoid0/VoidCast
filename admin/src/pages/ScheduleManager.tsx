@@ -19,7 +19,7 @@ export default function ScheduleManager() {
   const refresh = async () => {
     try {
       const s = await getSchedule();
-      setEntries(s?.entries ?? s ?? []);
+      setEntries(s?.schedule ?? s?.entries ?? s ?? []);
     } catch { setEntries([]); }
   };
 
@@ -51,20 +51,20 @@ export default function ScheduleManager() {
     } catch (e: any) { flash('Error: ' + e.message); }
   };
 
-  const formatDate = (iso: string) => {
-    const d = new Date(iso);
+  const formatDate = (ts: number | string) => {
+    const d = new Date(ts);
     return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
   };
 
-  const timeUntil = (iso: string) => {
-    const diff = (new Date(iso).getTime() - Date.now()) / 1000;
+  const timeUntil = (ts: number | string) => {
+    const diff = (new Date(ts).getTime() - Date.now()) / 1000;
     if (diff < 0) return 'PAST';
     if (diff < 3600) return `${Math.floor(diff / 60)}m`;
     if (diff < 86400) return `${Math.floor(diff / 3600)}h ${Math.floor((diff % 3600) / 60)}m`;
     return `${Math.floor(diff / 86400)}d ${Math.floor((diff % 86400) / 3600)}h`;
   };
 
-  const isPast = (iso: string) => new Date(iso).getTime() < Date.now();
+  const isPast = (ts: number | string) => new Date(ts).getTime() < Date.now();
 
   const roomName = (id: string) => ROOMS.find(r => r.id === id)?.name ?? id;
 
@@ -123,7 +123,7 @@ export default function ScheduleManager() {
           <div class="space-y-2">
             <For each={entries()}>
               {(entry) => (
-                <div class={`flex items-center justify-between p-3 rounded ${isPast(entry.time) ? 'opacity-40' : ''}`}
+                <div class={`flex items-center justify-between p-3 rounded ${isPast(entry.startsAt) ? 'opacity-40' : ''}`}
                   style="background: rgba(123,45,255,0.05); border: 1px solid rgba(123,45,255,0.1);">
                   <div class="flex-1">
                     <div class="flex items-center gap-3">
@@ -131,19 +131,19 @@ export default function ScheduleManager() {
                       <span class="text-[10px] px-2 py-0.5 rounded" style="background: rgba(123,45,255,0.15); color: #9945ff;">
                         {roomName(entry.room)}
                       </span>
-                      <Show when={!isPast(entry.time)}>
+                      <Show when={!isPast(entry.startsAt)}>
                         <span class="text-[10px] px-2 py-0.5 rounded" style="background: rgba(0,255,100,0.1); color: #00ff66;">
-                          in {timeUntil(entry.time)}
+                          in {timeUntil(entry.startsAt)}
                         </span>
                       </Show>
-                      <Show when={isPast(entry.time)}>
+                      <Show when={isPast(entry.startsAt)}>
                         <span class="text-[10px] px-2 py-0.5 rounded" style="background: rgba(255,0,100,0.1); color: #ff3366;">
                           PAST
                         </span>
                       </Show>
                     </div>
                     <div class="text-xs opacity-50 mt-1">
-                      {formatDate(entry.time)}
+                      {formatDate(entry.startsAt)}
                       {entry.description && <span class="ml-2 opacity-70">— {entry.description}</span>}
                     </div>
                   </div>

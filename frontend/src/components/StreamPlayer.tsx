@@ -1,4 +1,4 @@
-﻿import { createSignal, createEffect, onMount, onCleanup, Show, For } from "solid-js";
+import { createSignal, createEffect, onMount, onCleanup, Show, For } from "solid-js";
 import type { StreamMode } from "./MainView";
 
 interface Props {
@@ -77,7 +77,7 @@ export default function StreamPlayer(props: Props) {
         if (mediaStream.getVideoTracks().length > 0) {
           videoRef.muted = true;
           videoRef.play().then(() => {
-            console.log("[WHEP] playing (muted â€” autoplay policy)");
+            console.log("[WHEP] playing (muted — autoplay policy)");
             setPlayerState("playing");
           }).catch((e) => {
             console.warn("[WHEP] autoplay failed even muted:", e);
@@ -211,7 +211,7 @@ export default function StreamPlayer(props: Props) {
           onMouseEnter={(e) => { e.currentTarget.style.background = "color-mix(in srgb, var(--void-violet) 35%, transparent)"; }}
           onMouseLeave={(e) => { e.currentTarget.style.background = "color-mix(in srgb, var(--void-violet) 20%, transparent)"; }}
         >
-          <span>ðŸ”‡</span> UNMUTE
+          <span>🔇</span> UNMUTE
         </button>
       </Show>
 
@@ -232,7 +232,7 @@ export default function StreamPlayer(props: Props) {
           <span class="text-xs tracking-widest text-red-400 font-mono">LIVE</span>
         </div>
         <div class="absolute bottom-3 left-3 text-[10px] text-void-cyan/60 tracking-widest">
-          STREAM_MODE: VIDEO â—ˆ CODEC: H.264
+          STREAM_MODE: VIDEO ◈ CODEC: H.264
         </div>
       </Show>
 
@@ -262,14 +262,14 @@ export default function StreamPlayer(props: Props) {
           <span class="text-xs tracking-widest text-green-400 font-mono">AUDIO</span>
         </div>
         <div class="absolute bottom-3 left-3 text-[10px] text-void-cyan/60 tracking-widest">
-          CAM_STATUS: OFF â—ˆ AUDIO: STREAMING
+          CAM_STATUS: OFF ◈ AUDIO: STREAMING
         </div>
       </Show>
 
       {/* OFFLINE mode - purple tint */}
       <Show when={props.mode === "offline" || playerState() === "error"}>
         <div class="absolute inset-0 flex flex-col items-center justify-center">
-          <div class="text-6xl text-void-violet/30 animate-glitch mb-4">â—ˆ</div>
+          <div class="text-6xl text-void-violet/30 animate-glitch mb-4">◈</div>
           <div class="text-sm text-void-violet/50 tracking-[0.4em] uppercase font-mono">
             Signal_Status: NO_CARRIER
           </div>

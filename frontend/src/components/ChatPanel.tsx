@@ -1,4 +1,4 @@
-﻿import { createEffect, For, Show } from "solid-js";
+import { createEffect, For, Show } from "solid-js";
 import type { WSMessage } from "./MainView";
 
 interface Props {
@@ -37,7 +37,7 @@ export default function ChatPanel(props: Props) {
       {/* Header */}
       <div class="px-3 py-2 border-b border-void-violet/15 flex items-center justify-between">
         <span class="text-[10px] text-void-violet/60 tracking-[0.2em] uppercase">
-          {"\u25C8"} Void Chat
+          ◈ Void Chat
         </span>
         <span
           class="text-[10px] tracking-wider"
@@ -79,7 +79,7 @@ export default function ChatPanel(props: Props) {
                     color: msg.badge ? "var(--void-glow)" : "var(--void-violet)",
                     border: "1px solid color-mix(in srgb, var(--void-violet) 30%, transparent)",
                   }}>
-                    {msg.badge || "\u2713"}
+                    {msg.badge || "✓"}
                   </span>
                 </Show>
                 <span style={{
@@ -114,7 +114,7 @@ export default function ChatPanel(props: Props) {
           disabled={!props.connected}
           class="border border-void-violet/30 bg-void-violet/15 text-void-violet px-3 py-2 text-xs hover:bg-void-violet/25 transition-colors disabled:opacity-50 rounded min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0"
         >
-          {"\u27A4"}
+          ➤
         </button>
         <Show when={props.onClip}>
           <button
@@ -123,7 +123,7 @@ export default function ChatPanel(props: Props) {
             class="border border-void-violet/20 bg-void-violet/10 text-void-violet/60 hover:text-void-violet px-2 py-2 text-xs hover:bg-void-violet/20 transition-colors rounded min-w-[44px] min-h-[44px] md:min-w-0 md:min-h-0"
             title="Clip it!"
           >
-            {"\uD83C\uDFAC"}
+            🎬
           </button>
         </Show>
       </form>

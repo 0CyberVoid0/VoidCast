@@ -1,4 +1,17 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
+
+:root {
+  --void-black: #05000a;
+  --void-deep: #0a0012;
+  --void-dark: #110020;
+  --void-accent: #2d1b69;
+  --void-violet: #7b2dff;
+  --void-glow: #9945ff;
+  --void-gray: #8580a0;
+  --void-cyan: #00ffd5;
+  --void-highlight: #ff00aa;
+}
+
 
 @theme {
   --color-void-bg: #05000a;

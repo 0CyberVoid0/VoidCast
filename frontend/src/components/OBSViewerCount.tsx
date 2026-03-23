@@ -64,7 +64,7 @@ export default function OBSViewerCount() {
         background: "rgba(15, 0, 30, 0.3)",
         "backdrop-filter": "blur(4px)",
       }}>
-        {"\u25C8"} {count()} WATCHING
+        ◈ {count()} WATCHING
       </div>
     </div>
   );

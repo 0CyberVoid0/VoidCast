@@ -56,7 +56,7 @@ export default function MainView(props: Props) {
   const [mobileMenu, setMobileMenu] = createSignal(false);
   const [showVODs, setShowVODs] = createSignal(false);
 
-  // When room changes, check if that room is live
+  // When room changes, force stream player reconnect
   createEffect(() => {
     const room = currentRoom();
     fetch(`${apiBase}/api/rooms`)
@@ -65,10 +65,15 @@ export default function MainView(props: Props) {
         const rooms = data.rooms || [];
         const selected = rooms.find((r: any) => r.path === room);
         if (selected) {
-          setMode(selected.live ? "video" : "offline");
+          setMode("offline");
+          setTimeout(() => {
+            setMode(selected.live ? "video" : "offline");
+          }, 100);
+        } else {
+          setMode("offline");
         }
       })
-      .catch(() => {});
+      .catch(() => setMode("offline"));
   });
   let ws: WebSocket | null = null;
   let reconnectTimer: number | undefined;
@@ -195,7 +200,7 @@ export default function MainView(props: Props) {
       {/* Header */}
       <header class="flex items-center justify-between px-3 md:px-4 py-2 glass-panel shrink-0" style={{ "border-radius": "0", "border-left": "none", "border-right": "none", "border-top": "none" }}>
         <div class="flex items-center gap-2 md:gap-3">
-          <span class="text-void-violet font-display text-base md:text-lg tracking-widest crt-glow">{"\u25C8"} VOIDCAST</span>
+          <span class="text-void-violet font-display text-base md:text-lg tracking-widest crt-glow">◈ VOIDCAST</span>
           <span class="text-[10px] text-void-gray/70 tracking-widest uppercase hidden md:inline">v0.5</span>
           {/* Desktop room selector */}
           <div class="hidden md:block">
@@ -206,7 +211,7 @@ export default function MainView(props: Props) {
             class="md:hidden text-void-violet/70 hover:text-void-violet transition-colors p-1 min-w-[44px] min-h-[44px] flex items-center justify-center"
             onClick={() => setMobileMenu(!mobileMenu())}
           >
-            {mobileMenu() ? "\u2715" : "\u2630"}
+            {mobileMenu() ? "✕" : "☰"}
           </button>
         </div>
         <div class="flex items-center gap-2 md:gap-4 text-xs tracking-wider">
@@ -214,7 +219,7 @@ export default function MainView(props: Props) {
             class="text-void-gray/60 hover:text-void-violet transition-colors text-[10px] tracking-wider hidden md:inline-block"
             onClick={() => setShowSchedule(!showSchedule())}
           >
-            {showSchedule() ? "\u23F9 HIDE" : "\uD83D\uDCC5 SCHEDULE"}
+            {showSchedule() ? "⏹ HIDE" : "📅 SCHEDULE"}
           </button>
           <span class="text-void-gray/80 text-[10px] md:text-xs">
             <span class="text-void-cyan">{listeners()}</span> watching
@@ -224,7 +229,7 @@ export default function MainView(props: Props) {
             class="text-void-gray/60 hover:text-void-violet transition-colors text-[10px] tracking-wider hidden md:inline-block"
             onClick={() => setShowVODs(!showVODs())}
           >
-            {showVODs() ? "? BACK TO LIVE" : "? VOD ARCHIVE"}
+            {showVODs() ? "◂ BACK TO LIVE" : "▶ VOD ARCHIVE"}
           </button>
 
           {/* Auth profile */}
@@ -237,7 +242,7 @@ export default function MainView(props: Props) {
 
           <span classList={{ "text-green-500": wsConnected(), "text-red-500": !wsConnected() }}
                 style={{ "text-shadow": wsConnected() ? "0 0 6px color-mix(in srgb, var(--void-violet) 50%, transparent)" : "none" }}>
-            {wsConnected() ? "\u25C9" : "\u25CE"}
+            {wsConnected() ? "◉" : "◎"}
           </span>
         </div>
       </header>
@@ -250,7 +255,7 @@ export default function MainView(props: Props) {
             class="w-full text-left text-void-gray/60 hover:text-void-violet transition-colors text-[10px] tracking-wider py-2 min-h-[44px]"
             onClick={() => { setShowSchedule(!showSchedule()); setMobileMenu(false); }}
           >
-            {showSchedule() ? "\u23F9 HIDE SCHEDULE" : "\uD83D\uDCC5 SCHEDULE"}
+            {showSchedule() ? "⏹ HIDE SCHEDULE" : "📅 SCHEDULE"}
           </button>
         </div>
       </Show>
@@ -266,7 +271,7 @@ export default function MainView(props: Props) {
               onClick={() => setShowSchedule(false)}
               class="text-void-gray/60 hover:text-void-violet text-xs tracking-wider mb-4 min-h-[44px] min-w-[44px]"
             >
-              {"\u2715"} CLOSE
+              ✕ CLOSE
             </button>
             <Schedule />
           </div>
@@ -303,7 +308,7 @@ export default function MainView(props: Props) {
           onClick={() => setMobileChat(!mobileChat())}
           class="flex items-center justify-center gap-2 py-2 text-[10px] text-void-violet/60 tracking-widest hover:text-void-violet transition-colors min-h-[44px]"
         >
-          {mobileChat() ? "\u25BC HIDE CHAT" : "\u25B2 SHOW CHAT"}
+          {mobileChat() ? "▼ HIDE CHAT" : "▲ SHOW CHAT"}
         </button>
         <Show when={mobileChat()}>
           <div style={{ "max-height": "35vh" }} class="flex flex-col">

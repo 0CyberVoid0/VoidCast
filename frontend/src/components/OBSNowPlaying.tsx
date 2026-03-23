@@ -77,7 +77,7 @@ export default function OBSNowPlaying() {
             "margin-bottom": "4px",
             "text-shadow": "0 0 6px rgba(153, 69, 255, 0.3)",
           }}>
-            {"\u25C8"} VOIDCAST LIVE
+            ◈ VOIDCAST LIVE
           </div>
         </Show>
 

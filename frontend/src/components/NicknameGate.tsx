@@ -1,11 +1,11 @@
-﻿import { createSignal, onMount, onCleanup, For, Show } from "solid-js";
+import { createSignal, onMount, onCleanup, For, Show } from "solid-js";
 
 const isDev = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
 const apiBase = isDev ? "http://localhost:8080" : "";
 
 interface Props { onEnter: (name: string) => void; }
 
-const MATRIX_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%^&*(){}[]|;:,.<>?/~`\u25C8\u2588\u2593\u2591\u2580";
+const MATRIX_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%^&*(){}[]|;:,.<>?/~`◈█▓░▀";
 
 export default function NicknameGate(props: Props) {
   const [value, setValue] = createSignal("");
@@ -127,7 +127,7 @@ export default function NicknameGate(props: Props) {
       {/* Form */}
       <form onSubmit={submit} class="glass-panel p-6 md:p-8 w-full max-w-md mx-4 relative z-10 rounded-lg">
         <div class="text-center mb-6 md:mb-8">
-          <div class="text-5xl md:text-6xl mb-4 text-void-violet font-display crt-glow" style={{ animation: "void-pulse 3s ease-in-out infinite" }}>{"\u25C8"}</div>
+          <div class="text-5xl md:text-6xl mb-4 text-void-violet font-display crt-glow" style={{ animation: "void-pulse 3s ease-in-out infinite" }}>◈</div>
           <h1 class="font-display text-xl md:text-2xl tracking-widest text-void-violet mb-2 crt-glow">VOIDCAST</h1>
           <p class="text-void-gray/80 text-[10px] md:text-xs tracking-[0.3em] uppercase">Interdimensional Broadcast Network</p>
         </div>
@@ -155,7 +155,7 @@ export default function NicknameGate(props: Props) {
             "box-shadow": "0 0 15px color-mix(in srgb, var(--void-violet) 20%, transparent)",
           }}
         >
-          {"\u25C8"} CONNECT TO VOID
+          ◈ CONNECT TO VOID
         </button>
 
         {/* Discord OAuth login */}
@@ -184,7 +184,7 @@ export default function NicknameGate(props: Props) {
         </Show>
 
         <div class="mt-4 text-center text-[10px] text-void-gray/60 tracking-widest">
-          SIGNAL ENCRYPTION: AES-VOID-256 {"\u25C8"} PROTOCOL: V.0.5
+          SIGNAL ENCRYPTION: AES-VOID-256 ◈ PROTOCOL: V.0.5
         </div>
       </form>
     </div>

@@ -75,7 +75,7 @@ export default function OBSAlerts() {
               "backdrop-filter": "blur(4px)",
             }}
           >
-            {"\u25C8"} {alert.text}
+            ◈ {alert.text}
           </div>
         )}
       </For>

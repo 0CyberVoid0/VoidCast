@@ -1,4 +1,4 @@
-﻿import { createSignal, Show } from "solid-js";
+import { createSignal, Show } from "solid-js";
 import type { AuthUser } from "../App";
 
 interface Props {
@@ -47,7 +47,7 @@ export default function AuthProfile(props: Props) {
               {props.authUser!.badge}
             </span>
           </Show>
-          <span class="text-void-gray/40 text-[10px]">{open() ? "\u25B4" : "\u25BE"}</span>
+          <span class="text-void-gray/40 text-[10px]">{open() ? "▴" : "▾"}</span>
         </button>
 
         {/* Dropdown */}
