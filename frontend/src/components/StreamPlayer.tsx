@@ -1,4 +1,4 @@
-import { createSignal, createEffect, onMount, onCleanup, Show, For } from "solid-js";
+﻿import { createSignal, createEffect, onMount, onCleanup, Show, For } from "solid-js";
 import type { StreamMode } from "./MainView";
 
 interface Props {
@@ -77,7 +77,7 @@ export default function StreamPlayer(props: Props) {
         if (mediaStream.getVideoTracks().length > 0) {
           videoRef.muted = true;
           videoRef.play().then(() => {
-            console.log("[WHEP] playing (muted — autoplay policy)");
+            console.log("[WHEP] playing (muted â€” autoplay policy)");
             setPlayerState("playing");
           }).catch((e) => {
             console.warn("[WHEP] autoplay failed even muted:", e);
@@ -180,7 +180,7 @@ export default function StreamPlayer(props: Props) {
   }
 
   return (
-    <div class="relative w-full max-w-4xl aspect-video bg-void-black/80 border border-void-violet/15 overflow-hidden" style={{ "box-shadow": "0 0 30px rgba(123, 45, 255, 0.05)" }}>
+    <div class="relative w-full max-w-4xl aspect-video bg-void-black/80 border border-void-violet/15 overflow-hidden" style={{ "box-shadow": "0 0 30px color-mix(in srgb, var(--void-violet) 5%, transparent)" }}>
       {/* HUD corners */}
       <div class="hud-corner tl" /><div class="hud-corner tr" />
       <div class="hud-corner bl" /><div class="hud-corner br" />
@@ -200,18 +200,18 @@ export default function StreamPlayer(props: Props) {
         <button
           class="absolute top-3 right-3 z-10 flex items-center gap-2 px-3 py-1.5 text-xs tracking-widest uppercase font-mono transition-colors cursor-pointer rounded"
           style={{
-            background: "rgba(123, 45, 255, 0.2)",
-            border: "1px solid rgba(123, 45, 255, 0.5)",
-            color: "#9945ff",
+            background: "color-mix(in srgb, var(--void-violet) 20%, transparent)",
+            border: "1px solid color-mix(in srgb, var(--void-violet) 50%, transparent)",
+            color: "var(--void-glow)",
           }}
           onClick={() => {
             videoRef.muted = false;
             setIsMuted(false);
           }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(123, 45, 255, 0.35)"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = "rgba(123, 45, 255, 0.2)"; }}
+          onMouseEnter={(e) => { e.currentTarget.style.background = "color-mix(in srgb, var(--void-violet) 35%, transparent)"; }}
+          onMouseLeave={(e) => { e.currentTarget.style.background = "color-mix(in srgb, var(--void-violet) 20%, transparent)"; }}
         >
-          <span>🔇</span> UNMUTE
+          <span>ðŸ”‡</span> UNMUTE
         </button>
       </Show>
 
@@ -228,11 +228,11 @@ export default function StreamPlayer(props: Props) {
       {/* VIDEO mode - live indicator */}
       <Show when={props.mode === "video" && playerState() === "playing"}>
         <div class="absolute top-3 left-3 flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse" style={{ "box-shadow": "0 0 8px rgba(123, 45, 255, 0.5), 0 0 4px rgba(255, 0, 0, 0.5)" }} />
+          <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse" style={{ "box-shadow": "0 0 8px color-mix(in srgb, var(--void-violet) 50%, transparent), 0 0 4px rgba(255, 0, 0, 0.5)" }} />
           <span class="text-xs tracking-widest text-red-400 font-mono">LIVE</span>
         </div>
         <div class="absolute bottom-3 left-3 text-[10px] text-void-cyan/60 tracking-widest">
-          STREAM_MODE: VIDEO ◈ CODEC: H.264
+          STREAM_MODE: VIDEO â—ˆ CODEC: H.264
         </div>
       </Show>
 
@@ -245,7 +245,7 @@ export default function StreamPlayer(props: Props) {
                 <div
                   class="w-1.5 rounded-full"
                   style={{
-                    background: `linear-gradient(to top, #7b2dff, #9945ff)`,
+                    background: `linear-gradient(to top, var(--void-violet), var(--void-glow))`,
                     animation: `waveform 1.2s ease-in-out ${i() * 0.05}s infinite`,
                     "min-height": "4px",
                   }}
@@ -262,14 +262,14 @@ export default function StreamPlayer(props: Props) {
           <span class="text-xs tracking-widest text-green-400 font-mono">AUDIO</span>
         </div>
         <div class="absolute bottom-3 left-3 text-[10px] text-void-cyan/60 tracking-widest">
-          CAM_STATUS: OFF ◈ AUDIO: STREAMING
+          CAM_STATUS: OFF â—ˆ AUDIO: STREAMING
         </div>
       </Show>
 
       {/* OFFLINE mode - purple tint */}
       <Show when={props.mode === "offline" || playerState() === "error"}>
         <div class="absolute inset-0 flex flex-col items-center justify-center">
-          <div class="text-6xl text-void-violet/30 animate-glitch mb-4">◈</div>
+          <div class="text-6xl text-void-violet/30 animate-glitch mb-4">â—ˆ</div>
           <div class="text-sm text-void-violet/50 tracking-[0.4em] uppercase font-mono">
             Signal_Status: NO_CARRIER
           </div>
@@ -284,3 +284,4 @@ export default function StreamPlayer(props: Props) {
     </div>
   );
 }
+

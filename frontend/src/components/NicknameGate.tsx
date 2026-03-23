@@ -45,12 +45,12 @@ export default function NicknameGate(props: Props) {
     if (name.length > 0) props.onEnter(name);
   };
 
-  const particleColors = ["var(--color-accent)", "var(--color-glow)", "var(--color-secondary)", "var(--color-accent)", "var(--color-glow)", "var(--color-primary)", "var(--color-secondary)", "var(--color-accent)"];
+  const particleColors = ["var(--void-violet)", "var(--void-glow)", "var(--void-highlight)", "var(--void-violet)", "var(--void-glow)", "var(--void-accent)", "var(--void-highlight)", "var(--void-violet)"];
   const particleCount = isMobile() ? 25 : 60;
 
   return (
     <div class="h-full w-full flex items-center justify-center relative overflow-hidden nebula-bg"
-         style={{ background: "radial-gradient(ellipse at center, var(--color-dark) 0%, var(--color-deep) 40%, var(--color-black) 80%)" }}>
+         style={{ background: "radial-gradient(ellipse at center, var(--void-dark) 0%, var(--void-deep) 40%, var(--void-black) 80%)" }}>
 
       {/* Portal rings */}
       <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
@@ -60,12 +60,12 @@ export default function NicknameGate(props: Props) {
             style={{
               width: `${200 + i * 120}px`,
               height: `${200 + i * 120}px`,
-              "border-color": `color-mix(in srgb, var(--color-accent) ${Math.max(2, 12 - i * 1.5)}%, transparent)`,
+              "border-color": `color-mix(in srgb, var(--void-violet) ${Math.max(2, 12 - i * 1.5)}%, transparent)`,
               left: "50%",
               top: "50%",
               transform: "translate(-50%, -50%)",
               animation: `ring-pulse ${3 + i * 0.5}s ease-in-out ${i * 0.3}s infinite, portal-spin ${20 + i * 5}s linear ${i % 2 === 0 ? '' : 'reverse'} infinite`,
-              "box-shadow": `0 0 ${15 + i * 5}px color-mix(in srgb, var(--color-accent) ${Math.max(1, 5 - i * 0.5)}%, transparent), inset 0 0 ${15 + i * 5}px color-mix(in srgb, var(--color-accent) ${Math.max(1, 3 - i * 0.3)}%, transparent)`,
+              "box-shadow": `0 0 ${15 + i * 5}px color-mix(in srgb, var(--void-violet) ${Math.max(1, 5 - i * 0.5)}%, transparent), inset 0 0 ${15 + i * 5}px color-mix(in srgb, var(--void-violet) ${Math.max(1, 3 - i * 0.3)}%, transparent)`,
             }}
           />
         ))}
@@ -80,8 +80,8 @@ export default function NicknameGate(props: Props) {
               style={{
                 left: `${stream.left}%`,
                 top: "-20%",
-                color: "color-mix(in srgb, var(--color-accent) 15%, transparent)",
-                "text-shadow": "0 0 4px color-mix(in srgb, var(--color-accent) 30%, transparent)",
+                color: "color-mix(in srgb, var(--void-violet) 15%, transparent)",
+                "text-shadow": "0 0 4px color-mix(in srgb, var(--void-violet) 30%, transparent)",
                 animation: `data-fall ${stream.speed}s linear ${stream.delay}s infinite`,
                 "writing-mode": "vertical-rl",
               }}
@@ -119,7 +119,7 @@ export default function NicknameGate(props: Props) {
       <div
         class="absolute inset-0 pointer-events-none"
         style={{
-          background: "radial-gradient(ellipse at center, transparent 40%, color-mix(in srgb, var(--color-black) 80%, transparent) 100%)",
+          background: "radial-gradient(ellipse at center, transparent 40%, color-mix(in srgb, var(--void-black) 80%, transparent) 100%)",
           animation: "vignette-breathe 4s ease-in-out infinite",
         }}
       />
@@ -149,10 +149,10 @@ export default function NicknameGate(props: Props) {
           type="submit"
           class="w-full py-3 font-mono text-sm tracking-[0.2em] uppercase transition-all duration-300 rounded relative overflow-hidden min-h-[48px]"
           style={{
-            background: "linear-gradient(135deg, var(--color-primary), var(--color-accent))",
+            background: "linear-gradient(135deg, var(--void-accent), var(--void-violet))",
             color: "#e0e0e0",
-            border: "1px solid color-mix(in srgb, var(--color-accent) 50%, transparent)",
-            "box-shadow": "0 0 15px color-mix(in srgb, var(--color-accent) 20%, transparent)",
+            border: "1px solid color-mix(in srgb, var(--void-violet) 50%, transparent)",
+            "box-shadow": "0 0 15px color-mix(in srgb, var(--void-violet) 20%, transparent)",
           }}
         >
           {"\u25C8"} CONNECT TO VOID
@@ -190,4 +190,5 @@ export default function NicknameGate(props: Props) {
     </div>
   );
 }
+
 

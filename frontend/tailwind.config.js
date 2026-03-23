@@ -4,17 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        "void-black": "var(--color-black)",
-        "void-deep": "var(--color-deep)",
-        "void-dark": "var(--color-dark)",
-        "void-purple": "var(--color-primary)",
-        "void-violet": "var(--color-accent)",
-        "void-magenta": "var(--color-secondary)",
-        "void-cyan": "var(--color-highlight)",
+        "void-black": "var(--void-black)",
+        "void-deep": "var(--void-deep)",
+        "void-dark": "var(--void-dark)",
+        "void-purple": "var(--void-accent)",
+        "void-violet": "var(--void-violet)",
+        "void-magenta": "var(--void-highlight)",
+        "void-cyan": "var(--void-cyan)",
         "void-nebula": "#1a0030",
-        "void-gray": "var(--color-muted)",
+        "void-gray": "var(--void-gray)",
         "void-dim": "#1a1a2e",
-        "void-glow": "var(--color-glow)",
+        "void-glow": "var(--void-glow)",
       },
       fontFamily: {
         mono: ['"Share Tech Mono"', "monospace"],
@@ -40,8 +40,8 @@ export default {
           "80%": { transform: "translate(2px, -2px)" },
         },
         "pulse-purple": {
-          "0%, 100%": { opacity: "1", boxShadow: "0 0 5px var(--color-accent)" },
-          "50%": { opacity: "0.7", boxShadow: "0 0 20px var(--color-accent), 0 0 40px var(--color-glow)" },
+          "0%, 100%": { opacity: "1", boxShadow: "0 0 5px var(--void-violet)" },
+          "50%": { opacity: "0.7", boxShadow: "0 0 20px var(--void-violet), 0 0 40px var(--void-glow)" },
         },
         "void-pulse": {
           "0%, 100%": { opacity: "0.6", transform: "scale(1)" },
@@ -81,3 +81,4 @@ export default {
   },
   plugins: [],
 };
+

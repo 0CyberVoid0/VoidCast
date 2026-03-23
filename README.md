@@ -1,146 +1,164 @@
-﻿# ◈ VoidCast — Interdimensional Live Streaming Platform
+﻿# ◈ VoidCast
 
-> *A self-hosted cyberpunk streaming platform built for the void between dimensions.*
+**Interdimensional Live Streaming Platform**
 
-![Status](https://img.shields.io/badge/status-v0.5--alpha-7b2dff?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-00f0ff?style=flat-square)
-![Stack](https://img.shields.io/badge/stack-SolidJS%20%2B%20Go%20%2B%20MediaMTX-9945ff?style=flat-square)
+> A self-hosted cyberpunk streaming platform built with SolidJS, Go, and MediaMTX. Real-time chat, live reactions, polls, VOD archive, multi-room support, Discord OAuth2, OBS overlays, and 4 switchable cyberpunk themes.
+
+<!-- Screenshot placeholder: main view -->
+<!-- ![VoidCast Main View](docs/screenshots/main.png) -->
 
 ---
 
-## Features
+## ◈ Features
 
-- 🎥 **Real-time streaming** — WebRTC WHEP (low-latency) + HLS fallback via MediaMTX
-- 💬 **WebSocket chat** — commands, reactions, rate limiting, XSS protection
-- 🔐 **Discord OAuth2** — PKCE-secured auth with JWT tokens
-- 📊 **Live polls** — voter dedup by IP, auto-close timer
-- 📼 **VOD archive** — auto-recording with fmp4 segments, 7-day retention
-- 🏠 **Multi-room** — 3 rooms (Main Stage, Music Lounge, CTF Arena)
-- 🚨 **Stream alerts** — milestone alerts + custom admin alerts
-- 🎨 **4 cyberpunk themes** — Void Purple, Neon Tokyo, Ghost Wire, Blood Circuit
-- 📡 **OBS overlays** — chat, alerts, viewer count, now playing (browser source)
-- 📱 **Mobile responsive** — touch-friendly, collapsible chat drawer
-- ⚙️ **Admin panel** — stream control, polls, alerts, schedule, analytics
-- 🛡️ **Security hardened** — rate limiting, CORS, CSP, input sanitization
+- **Live Streaming** — RTMP ingest via OBS, WebRTC (WHEP) + HLS playback
+- **Real-time Chat** — WebSocket-powered with rate limiting, commands, emoji
+- **Discord OAuth2** — PKCE flow with secure JWT auth, badges, avatars
+- **Live Reactions** — 8 floating emoji reactions with per-user rate limits
+- **Polls** — Admin-created live polls with real-time vote updates
+- **Stream Alerts** — Milestone alerts (5/10/25/50/100+ viewers) + custom
+- **VOD Archive** — Automatic recording with replay browser
+- **Schedule** — Upcoming stream schedule with countdown timers
+- **Multi-Room** — 3 configurable rooms (Main Stage, Music Lounge, CTF Arena)
+- **OBS Overlays** — Chat, alerts, viewer count, now-playing browser sources
+- **4 Cyberpunk Themes** — Void Purple, Neon Toxin, Blood Circuit, Ghost Wire
+- **Mobile Responsive** — Touch-friendly layout with collapsible chat
+- **Security Hardened** — CSP, CORS, rate limiting, input sanitization
 
-## Tech Stack
+---
+
+## ◈ Tech Stack
 
 | Layer | Technology |
 |---|---|
 | Frontend | SolidJS + Vite + Tailwind CSS v3 |
 | Admin Panel | SolidJS + Vite + Tailwind CSS v4 |
-| Backend | Go (stdlib + gorilla/websocket) |
-| Stream Server | MediaMTX v1.17 (RTMP → HLS/WebRTC) |
+| Backend | Go (single binary) + gorilla/websocket |
+| Streaming | MediaMTX v1.17 (RTMP → HLS/WebRTC) |
 | Auth | Discord OAuth2 + HMAC-SHA256 JWT |
-| Deploy | Docker Compose |
-| Proxy | Nginx (rate limiting, security headers) |
-| Tunnel | Cloudflare Tunnel |
+| Deploy | Docker Compose + Cloudflare Tunnel |
 
-## Quick Start
+---
 
-### Prerequisites
-- Docker & Docker Compose
-- OBS Studio (for streaming)
-- Discord OAuth2 application (optional, for login)
+## ◈ Quick Start
 
-### Setup
-
-`ash
+```bash
 # Clone
 git clone https://github.com/0CyberVoid0/voidcast.git
 cd voidcast
 
 # Configure
 cp .env.example .env
-# Edit .env with your secrets
+# Edit .env with your secrets (ADMIN_KEY, RTMP credentials, JWT_SECRET)
 
-# Build & run
-docker compose up -d --build
+# Launch
+docker-compose up -d
 
 # Access
-# Frontend: http://localhost
-# Admin:    http://localhost/admin/
-`
+# Frontend: http://localhost (or your tunnel domain)
+# Admin:    http://localhost/admin/ (local access only)
+```
 
-### OBS Stream Settings
+---
 
-| Setting | Value |
-|---|---|
-| Server | `rtmp://your-host:1935/live` |
-| Stream Key | `stream` (or `music` / `ctf`) |
-| Username | Value of `RTMP_PUBLISH_USER` |
-| Password | Value of `RTMP_PUBLISH_PASS` |
+## ◈ Architecture
 
-### OBS Browser Source Overlays
+```
+[OBS Studio] --RTMP:1935--> [MediaMTX] --WebRTC/HLS--> [Nginx :80] --> [Browser]
+                                  |                          |
+                            API:9997 (polling)               |
+                                  |                          |
+[Go Backend :8080] <---- status polls                        |
+   ├── /api/status, /api/rooms, /api/vods, /api/schedule     |
+   ├── /api/auth/* (Discord OAuth2 + JWT)                    |
+   ├── /api/admin/* (protected endpoints)                    |
+   └── /ws (WebSocket: chat + reactions + polls + alerts)    |
+                                                             |
+[SolidJS Frontend] <-- served by Nginx ---------------<------┘
+```
 
-| Overlay | URL |
-|---|---|
-| Chat | `http://your-host/#obs-chat` |
-| Alerts | `http://your-host/#obs-alerts` |
-| Viewer Count | `http://your-host/#obs-viewers` |
-| Now Playing | `http://your-host/#obs-nowplaying` |
+---
 
-## Configuration
+## ◈ Theme System
+
+VoidCast includes 4 cyberpunk themes with live switching:
+
+| Theme | Primary | Glow | Accent |
+|---|---|---|---|
+| **Void Purple** (default) | #7b2dff | #9945ff | #ff00aa |
+| **Neon Toxin** | #00ff88 | #39ff8e | #ffcc00 |
+| **Blood Circuit** | #ff2d5b | #ff4570 | #ffaa00 |
+| **Ghost Wire** | #8888cc | #aaaaee | #ffffff |
+
+Click the ⚙ gear icon in the header to switch themes. Selection persists in localStorage.
+
+See [docs/THEMES.md](docs/THEMES.md) for full documentation.
+
+---
+
+## ◈ OBS Overlay Setup
+
+Add these as **Browser Sources** in OBS:
+
+| Overlay | URL | Recommended Size |
+|---|---|---|
+| Chat | `https://your-domain/#obs-chat` | 400×800 |
+| Alerts | `https://your-domain/#obs-alerts` | 800×200 |
+| Viewer Count | `https://your-domain/#obs-viewers` | 200×60 |
+| Now Playing | `https://your-domain/#obs-nowplaying` | 600×80 |
+
+**Settings:** Custom CSS = empty, Shutdown source when not visible = ON, Refresh when active = OFF.
+
+---
+
+## ◈ Environment Variables
 
 | Variable | Description | Required |
 |---|---|---|
 | `ADMIN_KEY` | Admin API authentication key | Yes |
-| `RTMP_PUBLISH_USER` | MediaMTX publish username | Yes |
-| `RTMP_PUBLISH_PASS` | MediaMTX publish password | Yes |
-| `JWT_SECRET` | JWT signing secret (min 32 chars) | Yes |
+| `RTMP_PUBLISH_USER` | OBS RTMP username | Yes |
+| `RTMP_PUBLISH_PASS` | OBS RTMP password | Yes |
+| `JWT_SECRET` | JWT signing secret (≥32 chars) | Yes |
 | `DISCORD_CLIENT_ID` | Discord OAuth2 client ID | No |
 | `DISCORD_CLIENT_SECRET` | Discord OAuth2 client secret | No |
 | `DISCORD_REDIRECT_URI` | OAuth2 callback URL | No |
-| `DISCORD_WEBHOOK_URL` | Discord notification webhook | No |
-| `DISCORD_GUILD_ID` | Discord guild for member check | No |
+| `DISCORD_WEBHOOK_URL` | Go-live notification webhook | No |
+| `DISCORD_GUILD_ID` | Discord server ID for roles | No |
 
-## Architecture
-
-`
-[OBS] --RTMP--> [MediaMTX] --WebRTC/HLS--> [Nginx :80] --> [Browser]
-                     |                          |
-                 API:9997                       |
-                     |                          |
-[Go Backend :8080] <--polling                   |
-  ├── /api/*  (REST)                            |
-  ├── /ws     (WebSocket)                       |
-  └── Auth (Discord OAuth2 + JWT)               |
-                                                |
-[SolidJS Frontend] <-- served by Nginx ------<--┘
-  ├── NicknameGate (login)
-  ├── MainView (stream + chat + reactions)
-  ├── VODArchive (replays)
-  └── OBS Overlays (chat, alerts, viewers, now playing)
-`
-
-## Themes
-
-VoidCast includes 4 switchable cyberpunk themes:
-
-| Theme | Accent | Vibe |
-|---|---|---|
-| **Void Purple** | 💜 Purple/Cyan | Default — deep void aesthetic |
-| **Neon Tokyo** | 💗 Pink/Cyan | Hot pink Japanese cyberpunk |
-| **Ghost Wire** | 💚 Green/White | Hacker terminal / Matrix |
-| **Blood Circuit** | ❤️ Red/Orange | Dark industrial |
-
-Themes persist in localStorage and can be switched from the gear icon in the header.
-
-## Security
-
-- All internal ports bound to `127.0.0.1`
-- Admin panel blocked for external traffic (CF-Connecting-IP detection)
-- Rate limiting: Go token bucket (0.5 msg/s) + Nginx limit_req
-- Input sanitization: HTML stripping on all user inputs
-- CORS: origin-matched, no wildcards
-- Security headers: CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy
-- Auth code exchange flow (30s TTL, single-use)
-- WebSocket origin whitelist
-
-## License
-
-MIT License — see [LICENSE](LICENSE)
+See `.env.example` for a template.
 
 ---
 
-*Built by [Void](https://github.com/0CyberVoid0) — transmitting from the void between dimensions.*
+## ◈ Security
+
+- All non-public ports bound to `127.0.0.1`
+- Admin panel blocked for external traffic (CF-Connecting-IP detection)
+- Input sanitization (XSS prevention on all user inputs)
+- Rate limiting (Go token bucket + nginx limit_req)
+- Security headers (CSP, X-Frame-Options, Referrer-Policy)
+- Auth code exchange flow (no JWT in URLs)
+
+See [docs/PHASE5-SECURITY-AUDIT.md](docs/PHASE5-SECURITY-AUDIT.md) for the full audit report.
+
+---
+
+## ◈ Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/void-enhancement`)
+3. Commit your changes
+4. Push to the branch
+5. Open a Pull Request
+
+---
+
+## ◈ License
+
+MIT License — see [LICENSE](LICENSE) for details.
+
+---
+
+<p align="center">
+  <strong>◈ Built from the void, for the void ◈</strong><br>
+  <sub>VoidCast v1.0.0-alpha</sub>
+</p>

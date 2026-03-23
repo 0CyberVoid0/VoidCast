@@ -1,6 +1,6 @@
 ﻿# Secrets
 .env
-.env.*
+.env.local`n.env.production`n.env.development
 cloudflared/credentials.json
 
 # Dependencies
@@ -13,18 +13,28 @@ frontend/dist/
 admin/dist/
 backend/voidcast
 backend/voidcast.exe
+*.exe
 
 # OS
 .DS_Store
 Thumbs.db
+*.swp
+*.swo
 
 # IDE
 .vscode/
 .idea/
 
-# Docker data
+# Docker
+docker-compose.override.yml
+
+# Data volumes
 data/
 recordings/
 
+# Logs
+*.log
+
 # Backup files
 *.bak
+

@@ -12,17 +12,15 @@ const ThemeContext = createContext<ThemeContextValue>();
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
   const c = theme.colors;
-  root.style.setProperty("--color-black", c.black);
-  root.style.setProperty("--color-deep", c.deep);
-  root.style.setProperty("--color-dark", c.dark);
-  root.style.setProperty("--color-primary", c.primary);
-  root.style.setProperty("--color-accent", c.accent);
-  root.style.setProperty("--color-glow", c.glow);
-  root.style.setProperty("--color-secondary", c.secondary);
-  root.style.setProperty("--color-text", c.text);
-  root.style.setProperty("--color-muted", c.muted);
-  root.style.setProperty("--color-highlight", c.highlight);
-  root.style.setProperty("--gradient-bg", theme.gradientBg);
+  root.style.setProperty("--void-black", c.black);
+  root.style.setProperty("--void-deep", c.deep);
+  root.style.setProperty("--void-dark", c.dark);
+  root.style.setProperty("--void-accent", c.purple);
+  root.style.setProperty("--void-violet", c.violet);
+  root.style.setProperty("--void-glow", c.glow);
+  root.style.setProperty("--void-gray", c.gray);
+  root.style.setProperty("--void-cyan", c.cyan);
+  root.style.setProperty("--void-highlight", c.highlight);
 }
 
 export const ThemeProvider: ParentComponent = (props) => {

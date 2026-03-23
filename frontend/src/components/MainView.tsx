@@ -216,7 +216,7 @@ export default function MainView(props: Props) {
           />
 
           <span classList={{ "text-green-500": wsConnected(), "text-red-500": !wsConnected() }}
-                style={{ "text-shadow": wsConnected() ? "0 0 6px color-mix(in srgb, var(--color-accent) 50%, transparent)" : "none" }}>
+                style={{ "text-shadow": wsConnected() ? "0 0 6px color-mix(in srgb, var(--void-violet) 50%, transparent)" : "none" }}>
             {wsConnected() ? "\u25C9" : "\u25CE"}
           </span>
         </div>
@@ -299,5 +299,7 @@ export default function MainView(props: Props) {
     </div>
   );
 }
+
+
 
 

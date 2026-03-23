@@ -37,7 +37,7 @@ export default function AuthProfile(props: Props) {
             <img
               src={props.authUser!.avatarUrl}
               class="w-6 h-6 rounded-full border-2 border-void-violet/50"
-              style={{ "box-shadow": "0 0 8px color-mix(in srgb, var(--color-accent) 30%, transparent)" }}
+              style={{ "box-shadow": "0 0 8px color-mix(in srgb, var(--void-violet) 30%, transparent)" }}
               alt=""
             />
           </Show>
@@ -54,7 +54,7 @@ export default function AuthProfile(props: Props) {
         <Show when={open()}>
           <div
             class="absolute right-0 top-full mt-1 z-50 w-56 glass-panel rounded-lg overflow-hidden"
-            style={{ "box-shadow": "0 4px 30px color-mix(in srgb, var(--color-accent) 15%, transparent)" }}
+            style={{ "box-shadow": "0 4px 30px color-mix(in srgb, var(--void-violet) 15%, transparent)" }}
           >
             {/* Profile section */}
             <Show when={showProfile()}>
@@ -64,7 +64,7 @@ export default function AuthProfile(props: Props) {
                     <img
                       src={props.authUser!.avatarUrl}
                       class="w-12 h-12 rounded-full border-2 border-void-violet/60"
-                      style={{ "box-shadow": "0 0 15px color-mix(in srgb, var(--color-accent) 40%, transparent)" }}
+                      style={{ "box-shadow": "0 0 15px color-mix(in srgb, var(--void-violet) 40%, transparent)" }}
                       alt=""
                     />
                   </Show>
@@ -120,4 +120,5 @@ export default function AuthProfile(props: Props) {
     </Show>
   );
 }
+
 

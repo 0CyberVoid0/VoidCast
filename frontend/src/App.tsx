@@ -1,5 +1,5 @@
 ﻿import { createSignal, onMount, Show } from "solid-js";
-import { ThemeProvider } from "./ThemeContext";
+import { ThemeProvider } from "./lib/ThemeProvider";
 import NicknameGate from "./components/NicknameGate";
 import MainView from "./components/MainView";
 import VODArchive from "./components/VODArchive";
@@ -147,4 +147,5 @@ export default function App() {
     </ThemeProvider>
   );
 }
+
 

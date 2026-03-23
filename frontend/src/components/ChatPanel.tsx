@@ -45,7 +45,7 @@ export default function ChatPanel(props: Props) {
             "text-green-500": props.connected,
             "text-red-400 animate-pulse": !props.connected,
           }}
-          style={{ "text-shadow": props.connected ? "0 0 8px color-mix(in srgb, var(--color-accent) 40%, transparent)" : "none" }}
+          style={{ "text-shadow": props.connected ? "0 0 8px color-mix(in srgb, var(--void-violet) 40%, transparent)" : "none" }}
         >
           {props.connected ? "CONNECTED" : "RECONNECTING..."}
         </span>
@@ -75,19 +75,19 @@ export default function ChatPanel(props: Props) {
                 </Show>
                 <Show when={msg.verified}>
                   <span class="text-[9px] px-1 py-0 rounded mr-1 font-bold tracking-wider inline-block align-middle" style={{
-                    background: "color-mix(in srgb, var(--color-accent) 20%, transparent)",
-                    color: msg.badge ? "#9945ff" : "var(--color-accent)",
-                    border: "1px solid color-mix(in srgb, var(--color-accent) 30%, transparent)",
+                    background: "color-mix(in srgb, var(--void-violet) 20%, transparent)",
+                    color: msg.badge ? "var(--void-glow)" : "var(--void-violet)",
+                    border: "1px solid color-mix(in srgb, var(--void-violet) 30%, transparent)",
                   }}>
                     {msg.badge || "\u2713"}
                   </span>
                 </Show>
                 <span style={{
-                  color: msg.chatColor || (msg.nickname === props.nickname ? "var(--color-accent)" : "var(--color-secondary)"),
+                  color: msg.chatColor || (msg.nickname === props.nickname ? "var(--void-violet)" : "var(--void-highlight)"),
                   "text-shadow": msg.verified
-                    ? "0 0 8px color-mix(in srgb, var(--color-accent) 50%, transparent)"
+                    ? "0 0 8px color-mix(in srgb, var(--void-violet) 50%, transparent)"
                     : msg.nickname === props.nickname
-                      ? "0 0 6px color-mix(in srgb, var(--color-accent) 40%, transparent)"
+                      ? "0 0 6px color-mix(in srgb, var(--void-violet) 40%, transparent)"
                       : "none",
                 }}>
                   {msg.nickname}
@@ -130,4 +130,5 @@ export default function ChatPanel(props: Props) {
     </div>
   );
 }
+
 
